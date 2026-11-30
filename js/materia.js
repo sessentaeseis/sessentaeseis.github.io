@@ -9,13 +9,17 @@
     }
   });
 
-  
   botoes.forEach((btn, indice) => {
     if (!btn.dataset.aba) {
       btn.dataset.aba = String(indice + 1);
     }
-    if (!btn.id) {
-      btn.id = 'aba-' + (indice + 1);
+    btn.id = btn.id || 'aba-' + btn.dataset.aba;
+    btn.setAttribute('aria-controls', 'painel-' + btn.dataset.aba);
+    btn.tabIndex = btn.getAttribute('aria-selected') === 'true' ? 0 : -1;
+
+    const painel = document.getElementById('painel-' + btn.dataset.aba);
+    if (painel) {
+      painel.setAttribute('aria-labelledby', btn.id);
     }
   });
 
@@ -25,6 +29,7 @@
     botoes.forEach(btn => {
       const selecionado = btn.dataset.aba === numero;
       btn.setAttribute('aria-selected', selecionado ? 'true' : 'false');
+      btn.tabIndex = selecionado ? 0 : -1;
     });
 
     paineis.forEach(p => {
@@ -36,12 +41,74 @@
     });
   }
 
-  
   botoes.forEach(btn => {
     btn.addEventListener('click', function () {
       const valor = this.dataset.aba;
       ativarAba(valor);
     });
+
+    btn.addEventListener('keydown', function (evento) {
+      const indiceAtual = botoes.indexOf(this);
+      let indiceDestino;
+
+      if (evento.key === 'ArrowRight') {
+        indiceDestino = (indiceAtual + 1) % botoes.length;
+      } else if (evento.key === 'ArrowLeft') {
+        indiceDestino = (indiceAtual - 1 + botoes.length) % botoes.length;
+      } else if (evento.key === 'Home') {
+        indiceDestino = 0;
+      } else if (evento.key === 'End') {
+        indiceDestino = botoes.length - 1;
+      } else {
+        return;
+      }
+
+      evento.preventDefault();
+      botoes[indiceDestino].focus();
+      ativarAba(botoes[indiceDestino].dataset.aba);
+    });
+  });
+
+  document.addEventListener('keydown', evento => {
+    if (evento.defaultPrevented) {
+      return;
+    }
+
+    if (evento.key !== 'ArrowLeft' && evento.key !== 'ArrowRight') {
+      return;
+    }
+
+    const alvo = evento.target;
+    if (alvo instanceof HTMLElement && (alvo.isContentEditable || alvo.matches('input, textarea, select'))) {
+      return;
+    }
+
+    const indiceAtual = botoes.findIndex(btn => btn.getAttribute('aria-selected') === 'true');
+    if (indiceAtual === -1) {
+      return;
+    }
+
+    const direcao = evento.key === 'ArrowRight' ? 1 : -1;
+    const proximo = (indiceAtual + direcao + botoes.length) % botoes.length;
+    evento.preventDefault();
+    botoes[proximo].click();
+  });
+
+  document.addEventListener('keydown', evento => {
+    if (!/^[1-9]$/.test(evento.key)) {
+      return;
+    }
+
+    const alvo = evento.target;
+    if (alvo instanceof HTMLElement && (alvo.isContentEditable || alvo.matches('input, textarea, select'))) {
+      return;
+    }
+
+    const botao = botoes[Number(evento.key) - 1];
+    if (botao) {
+      botao.focus();
+      ativarAba(botao.dataset.aba);
+    }
   });
 
   document.querySelectorAll('.atividade-fotos').forEach(carrossel => {
@@ -73,27 +140,7 @@
     });
   });
 
-  document.addEventListener('keydown', function (e) {
-    const key = e.key;
-
-    // ativar por número
-    if (key >= '1' && key <= String(botoes.length)) {
-      const idx = parseInt(key, 10) - 1;
-      botoes[idx].click();
-      return;
-    }
-
-    if (key === 'ArrowLeft' || key === 'ArrowRight') {
-      const atual = botoes.findIndex(b => b.getAttribute('aria-selected') === 'true');
-      if (atual === -1) return;
-      let proximo = atual + (key === 'ArrowRight' ? 1 : -1);
-      if (proximo < 0) proximo = botoes.length - 1;
-      if (proximo >= botoes.length) proximo = 0;
-      botoes[proximo].click();
-    }
-  });
-
   const inicial = botoes.find(b => b.getAttribute('aria-selected') === 'true') || botoes[0];
-  if (inicial) inicial.click();
+  if (inicial) ativarAba(inicial.dataset.aba);
 
 })();

@@ -76,6 +76,14 @@ button {
     border-color: #888888;
 }
 
+.aba:focus-visible,
+a.card-atv:focus-visible,
+.foto-anterior:focus-visible,
+.foto-proxima:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
 .aba[aria-selected="true"]{
     background-color:#101010;
     color:#eee;
@@ -186,7 +194,6 @@ a.card-atv video {
 .foto-proxima:focus-visible {
     color: #000;
     background: #fff;
-    outline: none;
 }
 
 .card-txt {

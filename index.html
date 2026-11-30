@@ -11,15 +11,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
 </head>
 <body>
-    <nav>
-        <a href="index.html"><b>Página Inicial</b></a>
+    <nav aria-label="Navegação principal">
+        <button class="nav_toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
+        <div class="nav_links" id="primary-navigation">
+        <a href="index.html" aria-current="page"><b>Página Inicial</b></a>
         <a href="humanas.html">Humanas</a>
         <a href="linguagens.html">Linguagens</a>
         <a href="matematica.html">Matemática</a>
         <a href="natureza.html">Natureza</a>
         <div class="dropdown">
-            <button class="dropdown_button">Técnico</button>
-                <div class="dropdown_cont">
+            <button class="dropdown_button" type="button" aria-expanded="false" aria-controls="technical-menu">Técnico</button>
+                <div class="dropdown_cont" id="technical-menu">
                     <a href="bancodedados.html">Banco de Dados</a>
                     <a href="modelagem.html">Modelagem de Sistemas</a>
                     <a href="iot.html">Internet das Coisas</a>
@@ -30,17 +32,18 @@
                     <a href="progapp.html">Programação de Aplicativos</a>
                 </div>
         </div>
+        </div>
     </nav>
     <main>
         <div class="sobremim">
-            <img src="img/sobremim.jpg" alt="" id="eu" title="oi eu sou essa pessoa :]">
+            <img src="img/sobremim.jpg" alt="Antonio Vedana" id="eu">
             <div class="sobremim_txt">
                 <h2>Sobre Mim</h2>
                 <p>Hello World! <br>Me chamo Antonio Vedana, nascido em 14 de junho de 2009, em Porto Alegre (RS). Atualmente, curso o Ensino Médio integrado ao Técnico em Desenvolvimento de Sistemas no SESI-SENAI de Florianópolis, estando no terceiro ano. Tenho interesse por exatas e tecnologia desde a infância, o que me levou a estudar programação de forma autodidata a partir dos 12 anos. Trabalho com Python e JavaScript, além de HTML e CSS para desenvolvimento web. Busco me tornar desenvolvedor back-end ou full-stack, com foco em aplicações web.<br><br>Além da programação, tenho interesse por música (toco guitarra e coleciono vinis) e pelo aprendizado de idiomas. Sou fluente em inglês (C2) e possuo proficiência em esperanto (B2). Também leio sobre política, economia e filosofia. <br><i>Ad astra per aspera.</i></p>
-                <a href="https://github.com/sessentaeseis" target="_blank"><img src="img/github.png" alt=""></a>
-                <a href="https://www.linkedin.com/in/antonio-vedana-108a60365/" target="_blank"><img src="img/linkedin.png" alt=""></a>
-                <a href="mailto:66entreaspasduplas@gmail.com" target="_blank"><img src="img/gmail.png" alt=""></a>
-                <a href="https://instagram.com/dialektische" target="_blank"><img src="img/instagram.png" alt=""></a>
+                <a href="https://github.com/sessentaeseis" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="img/github.png" alt=""></a>
+                <a href="https://www.linkedin.com/in/antonio-vedana-108a60365/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="img/linkedin.png" alt=""></a>
+                <a href="mailto:66entreaspasduplas@gmail.com" aria-label="Enviar e-mail"><img src="img/gmail.png" alt=""></a>
+                <a href="https://instagram.com/nechayevian" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="img/instagram.png" alt=""></a>
             </div>
             
         </div>
@@ -51,57 +54,61 @@
         </div>
         <div class="certificados">
             <h2>Certificados</h2>
-            <div class="certificados-container">
+            <div class="certificados-container" role="region" aria-label="Carrossel de certificados">
                 <div class="cert-slides fade">
-                    <div class="numtexto">1 / 5</div>
-                    <img src="img/certificado1.png" alt="" srcset="">
+                    <div class="numtexto" aria-hidden="true">1 / 5</div>
+                    <img src="img/certificado1.png" alt="Certificado do curso Biomas Brasileiros">
                     <p>Certificado do curso Biomas Brasileiros da plataforma AprendaMais, finalizado em 16 de agosto de 2024.</p>
                 </div>
                 <div class="cert-slides fade">
-                    <div class="numtexto">2 / 5</div>
-                    <img src="img/certificado2.png" alt="" srcset="">
+                    <div class="numtexto" aria-hidden="true">2 / 5</div>
+                    <img src="img/certificado2.png" alt="Certificado do curso Modelagem com Blender 2.8 para Impressão 3D">
                     <p>Certificado do curso Modelagem com Blender 2.8 para Impressão 3D, finalizado em 4 de abril de 2024.</p>
                 </div>
                 <div class="cert-slides fade">
-                    <div class="numtexto">3 / 5</div>
-                    <img src="img/certificado3.png" alt="" srcset="">
+                    <div class="numtexto" aria-hidden="true">3 / 5</div>
+                    <img src="img/certificado3.png" alt="Certificado de participação no Hackathon da TechSC, organizado pela JA">
                     <p>Certificado de participação no Hackathon da TechSC, organizado pela JA. finalizado em 25 de novembro de 2026.</p>
                 </div>
                 <div class="cert-slides fade">
-                    <div class="numtexto">4 / 5</div>
-                    <img src="img/certificado4.png" alt="" srcset="">
+                    <div class="numtexto" aria-hidden="true">4 / 5</div>
+                    <img src="img/certificado4.png" alt="Certificado de participação no Hackathon Grand Prix SENAI 2026">
                     <p>Certificado de participação no Hackathon Grand Prix SENAI 2026, finalizado em 17 de abril de 2026.</p>
                 </div>
                 <div class="cert-slides fade">
-                    <div class="numtexto">5 / 5</div>
-                    <img src="img/certificado5.png" alt="" srcset="">
+                    <div class="numtexto" aria-hidden="true">5 / 5</div>
+                    <img src="img/certificado5.png" alt="Certificado de classificação para a fase final da XXVIII Olimpíada Brasileira de Informática">
                     <p>Certificado de classificação para a fase final da XXVIII Olimpíada Brasileira de Informática  — Modalidade Programação Nível 2 (194º lugar entre 6.687 participantes), realizada entre 12 de junho de 2026 e 3 de outubro de 2026.</p>
                 </div>
-                <a onclick="plusCertSlides(-1)" class="prev">&#10094;</a>
-                <a onclick="plusCertSlides(1)" class="next">&#10095;</a>
+                <button type="button" class="prev" aria-label="Certificado anterior">&#10094;</button>
+                <button type="button" class="next" aria-label="Próximo certificado">&#10095;</button>
+                <div class="slide-indicators" role="group" aria-label="Selecionar certificado"></div>
+                <span class="slide-status visually-hidden" aria-live="polite" aria-atomic="true"></span>
             </div>
             <br>
         </div>
         <div class="fotos">
             <h2>Fotos :p</h2>
-            <div class="fotos-container">
+            <div class="fotos-container" role="region" aria-label="Carrossel de fotos">
                 <div class="foto-slides fade">
-                    <div class="numtexto">1 / 3</div>
-                    <img src="img/foto1.jpg" alt="" srcset="">
+                    <div class="numtexto" aria-hidden="true">1 / 3</div>
+                    <img src="img/foto1.jpg" alt="Turma 3B do Ensino Médio em 2026">
                     <p>Nossa Turma, 3B | 2026</p>
                 </div>
                 <div class="foto-slides fade">
-                    <div class="numtexto">2 / 3</div>
-                    <img src="img/foto2.jpg" alt="" srcset="">
+                    <div class="numtexto" aria-hidden="true">2 / 3</div>
+                    <img src="img/foto2.jpg" alt="Comemoração de Halloween em 2025">
                     <p>Halloween | 2025</p>
                 </div>
                 <div class="foto-slides fade">
-                    <div class="numtexto">3 / 3</div>
-                    <img src="img/foto3.jpg" alt="" srcset="">
+                    <div class="numtexto" aria-hidden="true">3 / 3</div>
+                    <img src="img/foto3.jpg" alt="Mostra STEAM do Primeiro Ano em 2024">
                     <p>Mostra STEAM do Primeiro Ano | 2024</p>
                 </div>
-                <a onclick="plusFotoSlides(-1)" class="prev">&#10094;</a>
-                <a onclick="plusFotoSlides(1)" class="next">&#10095;</a>
+                <button type="button" class="prev" aria-label="Foto anterior">&#10094;</button>
+                <button type="button" class="next" aria-label="Próxima foto">&#10095;</button>
+                <div class="slide-indicators" role="group" aria-label="Selecionar foto"></div>
+                <span class="slide-status visually-hidden" aria-live="polite" aria-atomic="true"></span>
             </div>
             <br>
         </div>
@@ -111,5 +118,6 @@
         <a href="https://github.com/sessentaeseis/sessentaeseis.github.io" target="_blank">Repositório do Portfólio</a>
     </footer>
     <script src="js/script.js" defer></script>
+    <script src="js/navigation.js" defer></script>
 </body>
 </html>

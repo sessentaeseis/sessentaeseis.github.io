@@ -12,24 +12,27 @@
     <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
 </head>
 <body>
-    <nav>
+    <nav aria-label="Navegação principal">
+        <button class="nav_toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
+        <div class="nav_links" id="primary-navigation">
         <a href="index.html">Página Inicial</a>
         <a href="humanas.html">Humanas</a>
         <a href="linguagens.html">Linguagens</a>
         <a href="matematica.html">Matemática</a>
         <a href="natureza.html">Natureza</a>
         <div class="dropdown">
-            <button class="dropdown_button"><b>Técnico</b></button>
-                <div class="dropdown_cont">
+            <button class="dropdown_button" type="button" aria-expanded="false" aria-controls="technical-menu"><b>Técnico</b></button>
+                <div class="dropdown_cont" id="technical-menu">
                     <a href="bancodedados.html">Banco de Dados</a>
                     <a href="modelagem.html">Modelagem de Sistemas</a>
                     <a href="iot.html">Internet das Coisas</a>
                     <a href="devsistemas.html">Desenvolvimento de Sistemas</a>
                     <a href="testes.html">Testes de Sistemas</a>
                     <a href="implantacao.html">Implantação de Sistemas</a>
-                    <a href="manutencao.html"><b>Manutenção de Sistemas</b></a>
+                    <a href="manutencao.html" aria-current="page"><b>Manutenção de Sistemas</b></a>
                     <a href="progapp.html">Programação de Aplicativos</a>
                 </div>
+        </div>
         </div>
     </nav>
     <main>
@@ -58,5 +61,6 @@
         <a href="https://github.com/sessentaeseis/sessentaeseis.github.io" target="_blank">Repositório do Portfólio</a>
     </footer>
     <script src="js/materia.js" defer></script>
+    <script src="js/navigation.js" defer></script>
 </body>
 </html>
