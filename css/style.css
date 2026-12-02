@@ -8,6 +8,18 @@ html {
     scroll-behavior: smooth;
 }
 
+@keyframes content-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 body {
     background-color: black;
     color: white;
@@ -62,12 +74,13 @@ nav a {
     font-size: 14px;
     text-transform: lowercase;
     border: 1px solid transparent;
-    transition: all 0.1s ease;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
 nav a:hover {
     border-color: white;
     background-color: #0a0a0a;
+    transform: translateY(-2px);
 }
 
 /* Dropdown */
@@ -85,7 +98,7 @@ nav a:hover {
     font-size: 14px;
     text-transform: lowercase;
     cursor: pointer;
-    transition: all 0.1s ease;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     margin: 3px;
 }
 
@@ -100,7 +113,7 @@ nav a:hover {
 }
 
 .dropdown_cont {
-    display: none;
+    display: block;
     position: absolute;
     background-color: black;
     border: 1px solid #333333;
@@ -108,11 +121,28 @@ nav a:hover {
     z-index: 1;
     top: 100%;
     left: 50%;
-    transform: translateX(-50%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, 8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
 }
 
-.dropdown.open .dropdown_cont {
-    display: block;
+.dropdown.open .dropdown_cont,
+.dropdown:focus-within .dropdown_cont {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .dropdown:hover .dropdown_cont {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translate(-50%, 0);
+    }
 }
 
 .dropdown_cont a {
@@ -121,7 +151,7 @@ nav a:hover {
     font-size: 11px;
     text-transform: lowercase;
     border-left: 2px solid transparent;
-    transition: all 0.1s ease;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, padding-left 0.2s ease;
 }
 
 .dropdown_cont a:hover {
@@ -139,7 +169,9 @@ main {
     max-width: 1200px;
     margin: 0 auto;
     padding: 40px 20px;
+    animation: content-enter 0.65s ease both;
 }
+
 .sobremim {
     display: flex;
     align-items: flex-start;
@@ -155,7 +187,7 @@ main {
     height: auto;
     border: 1px solid #333333;
     filter: saturate(0%);
-    transition: all 0.3s ease;
+    transition: filter 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
 }
 
 #eu:hover {
@@ -186,6 +218,7 @@ main {
 .sobremim_txt p {
     font-size: 16px;
     color: #888888;
+    text-align: justify;
 }
 
 .sobremim_txt p::first-line {
@@ -197,11 +230,11 @@ main {
     height: 35px;
     margin-left: 0;
     margin: 20px 10px 0px 0px;
-    transition: all 0.3s ease;
+    transition: transform 0.25s ease, filter 0.25s ease;
 }
 
 .sobremim a img:hover {
-    transform: scale(1.05);
+    transform: translateY(-3px) scale(1.05);
 }
 
 
@@ -221,7 +254,7 @@ main {
     margin: 15px;
     margin-top: 0px;
     position: relative;
-    transition: all 0.1s ease;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
 .botoes_landing a::before {
@@ -239,6 +272,7 @@ main {
 .botoes_landing a:hover {
     color: white;
     border-color: #888888;
+    transform: translateY(-3px);
 }
 
 
@@ -266,6 +300,7 @@ main {
     max-width: 900px;
     margin: auto;
     position: relative;
+    --slide-height: clamp(220px, 62vw, 560px);
 }
 
 .cert-slides, .foto-slides {
@@ -275,9 +310,12 @@ main {
 .cert-slides img, .foto-slides img {
     width: 100%;
     max-width: 100%;
+    height: var(--slide-height);
     display: block;
     border: 1px solid #333333;
     margin: auto;
+    object-fit: contain;
+    background-color: #050505;
 }
 
 .cert-slides p, .foto-slides p {
@@ -304,7 +342,7 @@ main {
 .prev, .next {
     cursor: pointer;
     position: absolute;
-    top: 50%;
+    top: calc(var(--slide-height) / 2);
     transform: translateY(-50%);
     width: 50px;
     height: 50px;
@@ -316,7 +354,7 @@ main {
     font-family: inherit;
     background-color: black;
     border: 1px solid #333333;
-    transition: all 0.1s ease;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .prev {
@@ -330,6 +368,8 @@ main {
 .prev:hover, .next:hover {
     background-color: white;
     color: black;
+    border-color: white;
+    transform: translateY(-50%) scale(1.06);
 }
 
 .slide-indicators {
@@ -347,6 +387,11 @@ main {
     border: 0;
     background: transparent;
     cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.slide-indicators button:hover {
+    transform: scale(1.12);
 }
 
 .slide-indicators button::before {
@@ -391,7 +436,7 @@ footer p {
 }
 
 footer a {
-    transition: all 0.1s ease;
+    transition: color 0.2s ease;
     text-decoration: underline;
     color: #888888;
 }
@@ -445,6 +490,12 @@ footer a:hover {
         position: static;
         width: 100%;
         min-width: 0;
+        transform: none;
+    }
+
+    nav .dropdown.open .dropdown_cont,
+    nav .dropdown:focus-within .dropdown_cont,
+    nav .dropdown:hover .dropdown_cont {
         transform: none;
     }
     
@@ -505,11 +556,31 @@ footer a:hover {
 }
 
 .fade {
-  animation-name: fade;
-  animation-duration: 1.5s;
+  animation: fade 0.45s ease both;
 }
 
 @keyframes fade {
-  from {opacity: .4}
-  to {opacity: 1}
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
 }
